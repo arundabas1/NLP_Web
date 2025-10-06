@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile</title>
+    <style>
+        body {
+            background-color: #31393C;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            color: #C4BBB8;
+        }
+
+        p {
+            color: #C4BBB8;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 12px 0;
+        }
+
+        a {
+            display: inline-block;
+            width: 200px;
+            padding: 10px 20px;
+            background-color: #36558F;
+            color: #F5F1ED;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        a:hover {
+            background-color: #2B4370;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p>What would you like to do?</p>
+        <ul>
+            <li><a href="/ner">NER</a></li>
+            <li><a href="/sentiment_analysis">Sentiment Analysis</a></li>
+            <li><a href="/abuse_detection">Abuse Detection</a></li>
+        </ul>
+    </div>
+</body>
+</html>

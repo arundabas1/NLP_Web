@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Abuse Detection</title>
+    <style>
+        body {
+            background-color: #31393C;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            color: #C4BBB8;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 18px;
+            color: #C4BBB8;
+        }
+
+        textarea {
+            width: 300px;
+            height: 100px;
+            padding: 8px;
+            background-color: #C4BBB8;
+            color: #1E1E1E;
+            border: none;
+            border-radius: 4px;
+            resize: vertical;
+            margin-bottom: 15px;
+        }
+
+        input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #36558F;
+            color: #F5F1ED;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .result-box {
+            margin: 30px auto 0;
+            width: 400px;
+            text-align: left;
+        }
+
+        .result-box h3 {
+            color: #BA1200;
+            margin-bottom: 15px;
+        }
+
+        .result-box ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .result-box li {
+            margin: 8px 0;
+            color: #C4BBB8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <form action="/perform_abuse_detection" method="post">
+            <label>Enter Your Text</label>
+            <textarea name="abuse_text"></textarea><br>
+            <input type="submit" value="Detect">
+        </form>
+
+        {% if result %}
+        <div class="result-box">
+            <h3>Abuse Detection Result:</h3>
+            <ul>
+                {% for item in result %}
+                    <li><strong>{{ item.label }}</strong> — Score: {{ item.score | round(2) }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

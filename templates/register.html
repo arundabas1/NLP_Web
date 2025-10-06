@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NLP App | Register Page</title>
+    <style>
+        body {
+            background-color: #31393C;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            color: #C4BBB8;
+        }
+
+        h1 {
+            color: #BA1200;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-size: 18px;
+            color: #C4BBB8;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            margin-top: 8px;
+            padding: 8px;
+            background-color: #C4BBB8;
+            color: #1E1E1E;
+            border: none;
+            border-radius: 4px;
+            width: 250px;
+        }
+
+        input[type="submit"] {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #36558F;
+            color: #F5F1ED;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        p {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #C4BBB8;
+        }
+
+        a {
+            color: #C4BBB8;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Natural Language Processing</h1>
+
+        {% if message %}
+            <p style="color:#36558F">{{ message }}</p>
+        {% endif %}
+
+        <form action="/perform_registration" method="post">
+            <label>Name</label>
+            <input type="text" name="user_ka_name" required><br>
+            <label>Email</label>
+            <input type="email" name="user_ka_email" required><br>
+            <label>Password</label>
+            <input type="password" name="user_ka_password" required><br>
+            <input type="submit" value="Register">
+        </form>
+        <p>Already a Member ? <a href="/">Login here</a></p>
+    </div>
+</body>
+</html>
